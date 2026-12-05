@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EduNusaGuru - Mockup Website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0e766e;--teal2:#2a9d8f;--dark:#0a3c3a;--amber:#f59e0b;--bg:#f3f9f7;--text:#4b5f5c;--line:#dbe7e4}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{text-decoration:none;color:inherit}
+button,input,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+
+/* Navbar */
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:1.4rem;color:var(--dark)}
+.logo i{width:48px;height:48px;border-radius:12px;background:var(--teal);display:grid;place-items:center}
+.logo b{color:var(--amber)}
+nav{display:flex;gap:36px}
+nav a{padding:20px 0;font-weight:500;color:var(--dark);border-bottom:3px solid transparent;cursor:pointer}
+nav a.active{color:var(--teal);border-color:var(--amber)}
+.btn{display:inline-block;border:2px solid transparent;border-radius:999px;padding:12px 32px;font-weight:600;cursor:pointer}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-amber{background:var(--amber);color:var(--dark)}
+.btn-line{border-color:var(--teal);color:var(--teal);background:transparent}
+
+/* Halaman */
+.page{display:none;padding-top:48px}
+.page.show{display:block}
+h1{font-size:clamp(2rem,4.6vw,3.6rem);line-height:1.2;color:var(--dark);font-weight:700}
+h1 em{font-style:normal;color:var(--teal)}
+h2{font-size:2.2rem;color:var(--dark);font-weight:700}
+h3{color:var(--dark);font-weight:600;font-size:1.2rem}
+.badge{display:inline-block;background:#fde8c0;color:#7a4a05;font-weight:600;font-size:.85rem;padding:6px 16px;border-radius:999px;margin-bottom:24px}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+.hero p{font-size:1.1rem;margin:24px 0 32px;max-width:560px}
+.hero .btns{display:flex;gap:16px;flex-wrap:wrap}
+.illus{position:relative;border-radius:36px;overflow:hidden;background:#f1e8dc;aspect-ratio:4/3}
+.illus svg{width:100%;height:100%;display:block}
+.toast{position:absolute;top:8%;left:4%;background:#fff;border-radius:14px;padding:10px 18px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 18px rgba(10,60,58,.12);font-size:.8rem;color:var(--dark)}
+.toast i{width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-style:normal}
+.toast small{display:block;color:var(--text)}
+.grid{display:grid;gap:24px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:32px}
+.ico{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;margin-bottom:24px;font-size:1.4rem;color:#fff;background:var(--teal)}
+.ico.a{background:var(--amber);color:var(--dark)}
+.card h3{margin-bottom:8px}
+.features{margin-top:56px;margin-bottom:56px}
+
+/* Tentang */
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center;margin-bottom:40px}
+.about p{margin-top:20px;font-size:1.05rem}
+
+/* Materi */
+.materi{display:grid;grid-template-columns:240px 1fr;gap:36px;margin-bottom:56px}
+.side h3{margin-bottom:16px}
+.cat{display:block;width:100%;text-align:left;border:0;background:none;padding:12px 18px;border-radius:12px;font-weight:500;color:var(--dark);cursor:pointer;margin-bottom:6px}
+.cat.on{background:var(--teal);color:#fff}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.search{border:1px solid var(--line);border-radius:999px;padding:12px 24px;min-width:260px;background:#fff}
+.mcard{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.mcard .top{height:92px;display:grid;place-items:center;font-size:2.2rem;color:#fff}
+.mcard .bd{padding:18px 20px 22px}
+.mcard small{display:block;margin:2px 0 14px}
+.bar{height:8px;border-radius:99px;background:#d8e8e5;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--teal);border-radius:99px}
+.mcard .open{margin-top:14px;font-size:.85rem;font-weight:600;color:var(--teal);cursor:pointer;background:none;border:0}
+
+/* Kuis */
+.kuis{display:grid;grid-template-columns:1fr 360px;gap:36px;margin-bottom:56px}
+.qcard{background:#fff;border:1px solid var(--line);border-radius:28px;padding:36px}
+.qmeta{display:flex;justify-content:space-between;font-size:.95rem;margin-bottom:12px}
+.qmeta b{color:var(--teal)}
+.qcard h2{font-size:1.6rem;margin:28px 0 24px}
+.opt{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:14px;cursor:pointer;color:var(--dark)}
+.opt span{width:34px;height:34px;border-radius:50%;background:var(--bg);color:var(--teal);font-weight:700;display:grid;place-items:center;font-size:.85rem}
+.opt.sel{border-color:var(--teal);background:#e2f2ef}
+.opt.sel span{background:var(--teal);color:#fff}
+.qnav{display:flex;justify-content:space-between;margin-top:24px}
+.media a{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-bottom:14px;font-weight:600;color:var(--dark);cursor:pointer}
+.media a i{width:46px;height:46px;border-radius:12px;background:var(--teal);color:#fff;display:grid;place-items:center;font-style:normal}
+.media a:nth-of-type(2) i{background:var(--amber);color:var(--dark)}
+.media .tip{background:#fde8c0;border-radius:18px;padding:28px;text-align:center;font-size:2.6rem;margin-bottom:14px}
+.media p{font-size:.9rem}
+
+/* Kontak */
+.kontak{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;margin-bottom:56px}
+.kontak p{margin:12px 0 24px;max-width:540px}
+.field{display:block;width:100%;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 20px;margin-bottom:16px;color:var(--dark)}
+textarea.field{height:130px;resize:vertical}
+.infos .card{margin-bottom:20px;padding:28px}
+.mail{background:#dcefea;border-radius:24px;padding:28px;text-align:center;font-size:3rem;margin-bottom:20px}
+
+/* Info halaman + footer */
+.info{background:var(--dark);color:#fff;padding:36px 0}
+.info .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.info h4{color:var(--amber);font-size:.8rem;letter-spacing:.08em;margin-bottom:8px}
+footer{background:#fff;padding:24px 0;font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media(max-width:960px){
+ nav{display:none}
+ .hero,.about,.materi,.kuis,.kontak,.info .wrap{grid-template-columns:1fr}
+ .g4,.g3{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){.g4,.g3{grid-template-columns:1fr}.wrap{padding:0 18px}.qcard{padding:22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap nav">
+  <a class="logo" data-go="beranda"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/></svg></i><span>Edu<b>NusaGuru</b></span></a>
+  <nav>
+   <a data-go="beranda" class="active">Beranda</a>
+   <a data-go="tentang">Tentang Kami</a>
+   <a data-go="materi">Materi</a>
+   <a data-go="kuis">Kuis</a>
+   <a data-go="kontak">Kontak</a>
+  </nav>
+  <a class="btn btn-teal">Masuk</a>
+ </div>
+</header>
+
+<main>
+<!-- BERANDA -->
+<section class="page show" id="beranda">
+ <div class="wrap">
+  <div class="hero">
+   <div>
+    <span class="badge">Platform belajar untuk Indonesia</span>
+    <h1>Belajar dari Sabang sampai Merauke, <em>tanpa batas</em></h1>
+    <p>EduNusaGuru menghadirkan materi, media, dan kuis interaktif agar belajar terasa mudah, menarik, dan bisa diakses kapan saja.</p>
+    <div class="btns"><a class="btn btn-amber" data-go="materi">Mulai Belajar</a><a class="btn btn-line" data-go="materi">Lihat Materi</a></div>
+   </div>
+   <div class="illus" id="ill1"></div>
+  </div>
+  <div class="grid g4 features">
+   <div class="card"><div class="ico">▢</div><h3>Materi Terstruktur</h3><p>Bahan ajar tersusun per mata pelajaran dan tingkat kesulitan.</p></div>
+   <div class="card"><div class="ico a">▶</div><h3>Media Interaktif</h3><p>Video, infografis, dan audio untuk memperkuat pemahaman.</p></div>
+   <div class="card"><div class="ico">✓</div><h3>Kuis dan Latihan</h3><p>Uji pemahaman dengan soal pilihan ganda dan skor otomatis.</p></div>
+   <div class="card"><div class="ico a">▮</div><h3>Pantau Progres</h3><p>Lihat perkembangan belajar pada dashboard pribadi.</p></div>
+  </div>
+ </div>
+ <div class="info"><div class="wrap">
+  <div><h4>FUNGSI HALAMAN</h4><p>Menjadi pintu masuk website: memperkenalkan EduNusaGuru dan mengarahkan pengunjung ke materi dan kuis.</p></div>
+  <div><h4>FITUR YANG DIRENCANAKAN</h4><p>Menu navigasi, tombol Mulai Belajar dan Lihat Materi, ringkasan empat fitur utama, serta tombol Masuk.</p></div>
+ </div></div>
+</section>
+
+<!-- TENTANG -->
+<section class="page" id="tentang">
+ <div class="wrap">
+  <div class="about">
+   <div>
+    <h1 style="font-size:clamp(2rem,4vw,3rem)">Tentang EduNusaGuru</h1>
+    <p>EduNusaGuru adalah website pembelajaran yang dirancang agar pelajar di seluruh Nusantara dapat belajar secara mandiri melalui materi, media, dan kuis yang mudah dipahami.</p>
+    <p>Nama EduNusaGuru berasal dari kata edukasi, Nusantara, dan guru, yaitu semangat pendidikan untuk seluruh Indonesia.</p>
+   </div>
+   <div class="illus" id="ill2"></div>
+  </div>
+  <div class="grid g3" style="margin-bottom:56px">
+   <div class="card"><div class="ico">★</div><h3>Visi</h3><p>Menjadi ruang belajar digital yang inklusif dan menyenangkan bagi pelajar Indonesia.</p></div>
+   <div class="card"><div class="ico a">✓</div><h3>Misi</h3><p>Menyediakan materi berkualitas, media beragam, dan evaluasi yang membantu pelajar berkembang.</p></div>
+   <div class="card"><div class="ico">☺</div><h3>Pengembang</h3><p>Ulva Syahriani, NIM 24690101039, mata kuliah Pembelajaran Web.</p></div>
+  </div>
+ </div>
+ <div class="info"><div class="wrap">
+  <div><h4>FUNGSI HALAMAN</h4><p>Menjelaskan identitas, latar belakang, visi, misi, dan pengembang EduNusaGuru agar pengunjung percaya dan memahami tujuan website.</p></div>
+  <div><h4>FITUR YANG DIRENCANAKAN</h4><p>Profil singkat EduNusaGuru, visi dan misi, informasi pengembang, serta tombol kembali ke Beranda melalui menu.</p></div>
+ </div></div>
+</section>
+
+<!-- MATERI -->
+<section class="page" id="materi">
+ <div class="wrap">
+  <div class="materi">
+   <aside class="side">
+    <h3>Kategori</h3>
+    <button class="cat on" data-cat="all">Semua Materi</button>
+    <button class="cat" data-cat="Matematika">Matematika</button>
+    <button class="cat" data-cat="Bahasa Indonesia">Bahasa Indonesia</button>
+    <button class="cat" data-cat="IPA">IPA</button>
+    <button class="cat" data-cat="IPS">IPS</button>
+   </aside>
+   <div>
+    <div class="mhead"><h2>Materi Pembelajaran</h2><input class="search" id="cari" type="search" placeholder="Cari materi..." aria-label="Cari materi"></div>
+    <div class="grid g3" id="mlist"></div>
+   </div>
+  </div>
+ </div>
+ <div class="info"><div class="wrap">
+  <div><h4>FUNGSI HALAMAN</h4><p>Menjadi pusat bahan ajar. Pengguna memilih kategori, mencari topik, dan melihat progres belajar tiap materi.</p></div>
+  <div><h4>FITUR YANG DIRENCANAKAN</h4><p>Filter kategori, kolom pencarian, kartu materi dengan tingkat kesulitan, bar progres, dan tombol buka materi.</p></div>
+ </div></div>
+</section>
+
+<!-- KUIS -->
+<section class="page" id="kuis">
+ <div class="wrap">
+  <div class="kuis">
+   <div class="qcard">
+    <div class="qmeta"><b>Soal 3 dari 10</b><span>Waktu 08:45</span></div>
+    <div class="bar"><span style="width:30%"></span></div>
+    <h2>Apa ibu kota Provinsi Sulawesi Selatan?</h2>
+    <div id="opts">
+     <button class="opt"><span>A</span>Parepare</button>
+     <button class="opt sel"><span>B</span>Makassar</button>
+     <button class="opt"><span>C</span>Palopo</button>
+     <button class="opt"><span>D</span>Bone</button>
+    </div>
+    <div class="qnav"><a class="btn btn-line">Sebelumnya</a><a class="btn btn-amber">Berikutnya</a></div>
+   </div>
+   <aside class="media">
+    <h3 style="margin-bottom:16px">Media Pembelajaran</h3>
+    <a><i>▶</i>Video Penjelasan</a>
+    <a><i>▮</i>Infografis Peta</a>
+    <a><i>▢</i>Rangkuman Materi</a>
+    <div class="tip">💻✅</div>
+    <p>Buka media sebelum atau sesudah menjawab untuk memperdalam pemahaman.</p>
+   </aside>
+  </div>
+ </div>
+ <div class="info"><div class="wrap">
+  <div><h4>FUNGSI HALAMAN</h4><p>Mengukur pemahaman pengguna lewat kuis serta menyediakan media pendukung berupa video, infografis, dan rangkuman.</p></div>
+  <div><h4>FITUR YANG DIRENCANAKAN</h4><p>Soal pilihan ganda, penghitung waktu, bar progres soal, skor otomatis, navigasi soal, dan panel media pembelajaran.</p></div>
+ </div></div>
+</section>
+
+<!-- KONTAK -->
+<section class="page" id="kontak">
+ <div class="wrap">
+  <div class="kontak">
+   <div>
+    <h1 style="font-size:clamp(2rem,4vw,3rem)">Hubungi Kami</h1>
+    <p>Punya pertanyaan, saran, atau ingin berkolaborasi? Kirim pesan melalui formulir berikut.</p>
+    <form onsubmit="event.preventDefault();alert('Pesan terkirim (mockup).')">
+     <input class="field" type="text" placeholder="Nama lengkap" aria-label="Nama lengkap">
+     <input class="field" type="email" placeholder="Alamat email" aria-label="Alamat email">
+     <textarea class="field" placeholder="Tulis pesan Anda..." aria-label="Pesan"></textarea>
+     <button class="btn btn-amber" type="submit">Kirim Pesan</button>
+    </form>
+   </div>
+   <div class="infos">
+    <div class="mail">✉️ 💬</div>
+    <div class="card"><div class="ico">✉</div><h3>Email</h3><p>[ALAMAT EMAIL EDUNUSAGURU]</p></div>
+    <div class="card"><div class="ico a">★</div><h3>Pertanyaan Umum</h3><p>Cara memulai belajar, cara mengikuti kuis, dan cara melihat progres.</p></div>
+   </div>
+  </div>
+ </div>
+ <div class="info"><div class="wrap">
+  <div><h4>FUNGSI HALAMAN</h4><p>Menjadi saluran komunikasi antara pengunjung dan pengelola EduNusaGuru.</p></div>
+  <div><h4>FITUR YANG DIRENCANAKAN</h4><p>Formulir kontak (nama, email, pesan), informasi email, dan ringkasan pertanyaan umum.</p></div>
+ </div></div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>EduNusaGuru. Belajar bersama, tumbuh bersama.</span><span>Beranda · Tentang Kami · Materi · Kuis · Kontak</span></div></footer>
+
+<template id="svg-ill">
+<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+ <rect width="400" height="300" fill="#f1e8dc"/>
+ <polygon points="0,0 140,0 60,300 0,300" fill="#dff0ec"/>
+ <polygon points="90,0 190,0 120,200 60,200" fill="#2a9d8f"/>
+ <polygon points="0,110 80,150 100,300 0,300" fill="#0a3c3a"/>
+ <rect x="285" y="25" width="95" height="105" rx="8" fill="#fff"/><rect x="293" y="33" width="79" height="89" fill="#b9dff3"/><circle cx="352" cy="55" r="12" fill="#fcd270"/>
+ <rect x="100" y="215" width="300" height="85" fill="#c9a37a"/>
+ <rect x="70" y="170" width="70" height="8" fill="#fde8c0"/><rect x="74" y="178" width="62" height="10" fill="#2a9d8f"/><rect x="72" y="188" width="68" height="10" fill="#f59e0b"/>
+ <circle cx="260" cy="120" r="24" fill="#e8b88f"/><path d="M236 115q24-40 48 0v-15q-24-30-48 0z" fill="#5a2d1f"/><rect x="238" y="148" width="44" height="70" rx="14" fill="#fff"/>
+ <circle cx="335" cy="130" r="22" fill="#d9a077"/><path d="M313 125q22-34 44 0v-12q-22-22-44 0z" fill="#2b1b17"/><rect x="315" y="152" width="40" height="66" rx="14" fill="#fff"/>
+ <rect x="215" y="190" width="105" height="62" rx="5" fill="#2f3e46"/><rect x="221" y="196" width="93" height="50" fill="#fff"/><rect x="221" y="196" width="93" height="8" fill="#0e766e"/>
+ <polyline points="228,235 240,222 250,230 265,215" fill="none" stroke="#0e766e" stroke-width="3"/>
+ <rect x="275" y="214" width="32" height="5" fill="#f59e0b"/><rect x="275" y="224" width="32" height="4" fill="#cfe3df"/>
+</svg>
+</template>
+
+<script>
+// Navigasi antar halaman
+const pages=document.querySelectorAll('.page'),links=document.querySelectorAll('nav a');
+function go(id){
+  pages.forEach(p=>p.classList.toggle('show',p.id===id));
+  links.forEach(a=>a.classList.toggle('active',a.dataset.go===id));
+  scrollTo({top:0});
+}
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',()=>go(a.dataset.go)));
+
+// Ilustrasi hero
+['ill1','ill2'].forEach(id=>{
+  const el=document.getElementById(id);
+  el.appendChild(document.getElementById('svg-ill').content.cloneNode(true));
+  el.insertAdjacentHTML('beforeend','<div class="toast"><i>✓</i><div><b>Kuis selesai</b><small>Skor 90</small></div></div>');
+});
+
+// Data materi
+const data=[
+ ['Pecahan dan Desimal','Matematika','Dasar',70,'#0e766e','➕'],
+ ['Teks Narasi','Bahasa Indonesia','Dasar',40,'#f59e0b','📄'],
+ ['Siklus Air','IPA','Menengah',15,'#2a9d8f','☁️'],
+ ['Keragaman Budaya','IPS','Dasar',90,'#e9b44c','🏠'],
+ ['Gaya dan Gerak','IPA','Menengah',0,'#0e766e','➡️'],
+ ['Puisi Rakyat','Bahasa Indonesia','Lanjut',25,'#f59e0b','🍃']
+];
+let kat='all';
+function render(){
+  const q=document.getElementById('cari').value.toLowerCase();
+  document.getElementById('mlist').innerHTML=data
+   .filter(d=>(kat==='all'||d[1]===kat)&&d[0].toLowerCase().includes(q))
+   .map(d=>`<article class="mcard"><div class="top" style="background:${d[4]}">${d[5]}</div><div class="bd"><h3>${d[0]}</h3><small>${d[1]} · ${d[2]}</small><div class="bar"><span style="width:${d[3]}%"></span></div><button class="open">Buka materi</button></div></article>`).join('')
+   ||'<p>Materi tidak ditemukan. Coba kata kunci atau kategori lain.</p>';
+}
+document.querySelectorAll('.cat').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.cat').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');kat=b.dataset.cat;render();
+}));
+document.getElementById('cari').addEventListener('input',render);
+render();
+
+// Pilihan jawaban kuis
+document.querySelectorAll('.opt').forEach(o=>o.addEventListener('click',()=>{
+  document.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));
+  o.classList.add('sel');
+}));
+</script>
+</body>
+</html>
